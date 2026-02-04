@@ -1,0 +1,23 @@
+FROM archlinux
+
+RUN pacman -Syu --noconfirm
+RUN pacman -S --noconfirm ocaml gcc pkgconf sudo ripgrep git neovim tmux htop curl zip which sudo
+RUN useradd --create-home --shell /usr/sbin/bash --gid users --groups wheel user
+RUN echo '%wheel ALL=(ALL) NOPASSWD:ALL' >> /etc/sudoers
+
+
+USER user
+WORKDIR /home/user
+
+RUN rm -f .bashrc .profile && \
+  git clone --depth=1 https://github.com/gridbugs/dotfiles .dotfiles && \
+  .dotfiles/install.sh
+
+# Install all the neovim plugins specified in the dotfiles repo
+RUN nvim -c qa
+
+COPY project project
+RUN sudo chown -R user project
+RUN sudo pacman -S --noconfirm dune
+WORKDIR project
+RUN dune pkg lock || true

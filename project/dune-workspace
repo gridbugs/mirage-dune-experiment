@@ -1,0 +1,11 @@
+(lang dune 3.20)
+
+(env
+ (dev
+  (flags :standard -warn-error -26-27-32-33-34-37-39-23-38-69-67-9)))
+
+(lock_dir
+ (constraints ocaml-system)
+ (solve_for_platforms
+  ((arch x86_64)
+   (os linux))))
