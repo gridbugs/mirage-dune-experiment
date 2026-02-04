@@ -16,8 +16,11 @@ RUN rm -f .bashrc .profile && \
 # Install all the neovim plugins specified in the dotfiles repo
 RUN nvim -c qa
 
+RUN sudo pacman -S --noconfirm make unzip
+
+RUN curl -4fsSL https://github.com/ocaml-dune/dune-bin-install/releases/download/v3/install.sh | sudo sh -s 3.20.2 --install-root /usr --no-update-shell-config
+
 COPY project project
 RUN sudo chown -R user project
-RUN sudo pacman -S --noconfirm dune
 WORKDIR project
 RUN dune pkg lock || true
