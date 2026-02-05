@@ -23,4 +23,4 @@ RUN curl -4fsSL https://github.com/ocaml-dune/dune-bin-install/releases/download
 COPY project project
 RUN sudo chown -R user project
 WORKDIR project
-RUN dune pkg lock || true
+RUN dune pkg lock
