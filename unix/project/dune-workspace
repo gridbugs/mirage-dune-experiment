@@ -4,8 +4,15 @@
  (dev
   (flags :standard -warn-error -26-27-32-33-34-37-39-23-38-69-67-9)))
 
+(repository
+ (name duniverse)
+ (url git+https://github.com/dune-universe/opam-overlays))
+
 (lock_dir
  (constraints ocaml-system)
+ (repositories upstream overlay duniverse)
+ (solver_env
+  (sys-ocaml-version 5.4.0))
  (solve_for_platforms
   ((arch x86_64)
    (os linux))))

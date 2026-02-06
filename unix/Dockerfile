@@ -18,9 +18,11 @@ RUN nvim -c qa
 
 RUN sudo pacman -S --noconfirm make unzip
 
-RUN curl -4fsSL https://github.com/ocaml-dune/dune-bin-install/releases/download/v3/install.sh | sudo sh -s 3.20.2 --install-root /usr --no-update-shell-config
+RUN curl -4fsSL https://github.com/ocaml-dune/dune-bin-install/releases/download/v3/install.sh | sudo sh -s 3.21.0 --install-root /usr --no-update-shell-config
 
 COPY project project
 RUN sudo chown -R user project
 WORKDIR project
 RUN dune pkg lock
+
+RUN sudo pacman -S --noconfirm wget

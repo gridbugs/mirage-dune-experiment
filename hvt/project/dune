@@ -1,0 +1,10 @@
+(executable
+ (public_name foo)
+ (libraries
+  lwt
+  mirage-unix
+  cmdliner-stdlib
+  mirage-bootvar
+  mirage-sleep
+  mirage-logs
+  mirage-crypto-rng-mirage))
